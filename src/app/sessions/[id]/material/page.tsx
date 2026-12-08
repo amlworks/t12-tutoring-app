@@ -13,7 +13,7 @@ export default function MaterialPage({ params }: PageProps<"/sessions/[id]/mater
   return (
     <Suspense
       fallback={
-        <PageShell title="What I'm studying">
+        <PageShell title="What I'm studying" step={2}>
           <p className="text-ink-muted">Loading…</p>
         </PageShell>
       }
@@ -33,7 +33,8 @@ async function Material({ id }: { id: string }) {
   return (
     <PageShell
       title={material.title || "What I'm studying"}
-      intro="Step 2 of 4: what the app found in the material."
+      intro="What the app found in your material."
+      step={2}
     >
       <div className="grid gap-6">
         {!ready ? (
@@ -60,7 +61,7 @@ async function Material({ id }: { id: string }) {
             </Card>
             <div>
               <ButtonLink href={`/sessions/${id}/practice`} size="lg" data-step="start-practice">
-                Start practice
+                Start Practice →
               </ButtonLink>
             </div>
           </>

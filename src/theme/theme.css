@@ -4,53 +4,67 @@
  * only use these names (bg-surface, text-ink, shadow-card, ...) and the class
  * hooks at the bottom (.btn, .field-label, .card, .app-bar).
  *
- * Look: "HUD style", chosen by the tutor on 2026-10-20 (decision 011,
- * Amendment 1): the April Hologram HUD prototype's deep-space background,
- * glowing cyan edges and uppercase cyan headings. Always dark. Wording stays
- * plain and adult (decision 011); printed pages stay black on white
- * (web/src/app/sessions/[id]/print/print.css).
- * Fonts are chosen in fonts.ts; the app name is in brand.ts.
+ * Look: light cards on a warm page with a coral-pink accent, and dark navy
+ * "focus mode" screens for Practice and Results (the .screen-dark hooks below
+ * swap the same tokens). Fonts are chosen in fonts.ts; the app name is in
+ * brand.ts.
  */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Page and surfaces: deep space and see-through glass panels */
-  --page: #04040e;
-  --surface: rgba(8, 22, 44, 0.72);
-  --surface-muted: rgba(14, 34, 62, 0.8);
-  --line: rgba(34, 211, 238, 0.42);
+  /* Page and surfaces: warm off-white behind white cards */
+  --page: #f2f1ec;
+  --surface: #ffffff;
+  --surface-muted: #f7f6f2;
+  --line: #e6e3da;
 
   /* Text */
-  --ink: #e8faff;
-  --ink-muted: #8ec5d6;
+  --ink: #1c1c28;
+  --ink-muted: #71717f;
 
-  /* Brand: the app bar, and cyan as the accent */
-  --brand: rgba(4, 10, 24, 0.85);
-  --brand-ink: #67e8f9; /* cyan: headings, labels, app name */
-  --accent: var(--mission-accent, #22d3ee); /* set from mission.config.ts on <html> */
-  --accent-ink: #e8faff; /* text on accent buttons */
-  --accent-soft: rgba(34, 211, 238, 0.1);
-  --glow: rgba(34, 211, 238, 0.5);
+  /* Brand: the app bar; the accent comes from mission.config.ts */
+  --brand: #ffffff;
+  --brand-ink: #1c1c28;
+  --accent: var(--mission-accent, #ff4d6d); /* set from mission.config.ts on <html> */
+  --accent-ink: #ffffff; /* text on accent buttons */
+  --accent-soft: rgba(255, 77, 109, 0.1);
+  --glow: rgba(255, 77, 109, 0.35);
 
   /* Meaning (also used for grading results, decision 003) */
-  --success: #4ade80;
-  --success-soft: rgba(74, 222, 128, 0.12);
-  --warning: #fbbf24;
-  --warning-soft: rgba(251, 191, 36, 0.12);
-  --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.12);
+  --success: #16a34a;
+  --success-soft: rgba(22, 163, 74, 0.1);
+  --warning: #d97706;
+  --warning-soft: rgba(217, 119, 6, 0.12);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.1);
 
   /* Keyboard focus ring */
-  --focus: #67e8f9;
+  --focus: #ff4d6d;
+}
 
-  /* The animated galaxy behind every page (components/GalaxyBackground.tsx) */
-  --galaxy-star: #ffffff;
-  --galaxy-star-tint: #7df9ff;
-  --galaxy-nebula-1: rgba(88, 28, 135, 0.38); /* purple, lower left */
-  --galaxy-nebula-2: rgba(14, 116, 144, 0.3); /* teal, upper right */
-  --galaxy-nebula-3: rgba(37, 99, 235, 0.14); /* blue, middle */
-  --galaxy-glow: rgba(34, 211, 238, 0.1); /* follows the cursor */
+/* Practice and Results run in dark "focus mode": wrap the screen in
+   .screen-dark and the same token names resolve to the navy palette. */
+.screen-dark {
+  color-scheme: dark;
+  --page: #0e1330;
+  --surface: #1a2050;
+  --surface-muted: #141a3e;
+  --line: rgba(255, 255, 255, 0.14);
+  --ink: #f4f6ff;
+  --ink-muted: #9aa3cc;
+  --brand: #0b0f28;
+  --brand-ink: #f4f6ff;
+  --accent-soft: rgba(255, 77, 109, 0.16);
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.14);
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --shadow-card: none;
+  background: var(--page);
+  color: var(--ink);
 }
 
 /*
@@ -86,64 +100,66 @@
   --font-display: var(--font-heading);
   --font-mono: var(--font-code);
 
-  /* Corners */
-  --radius-control: 0.5rem;
-  --radius-card: 0.875rem;
+  /* Corners: soft, roomy cards like the reference mock */
+  --radius-control: 0.75rem;
+  --radius-card: 1.25rem;
 
-  /* Effects: glass panels with a cyan edge, and the HUD glow */
-  --shadow-card: inset 0 0 0 1px rgba(34, 211, 238, 0.2), 0 0 22px rgba(34, 211, 238, 0.12);
-  --shadow-glow: 0 0 0 1px var(--glow), 0 0 18px var(--glow);
+  /* Effects: a quiet card shadow; accent glow reserved for the current step */
+  --shadow-card: 0 1px 2px rgba(20, 20, 40, 0.05), 0 10px 30px rgba(20, 20, 40, 0.07);
+  --shadow-glow: 0 0 0 1px var(--glow), 0 6px 20px var(--glow);
 }
 
-/* ---- HUD effects ---- */
-
-/* Deep space. The stars, nebulae and cursor glow are drawn by
-   components/GalaxyBackground.tsx (colors above); never printed. */
+/* Page background */
 body {
   background-color: var(--page);
-}
-@media print {
-  .galaxy { display: none; }
-}
-
-/* Page and panel headings: uppercase cyan with a glow */
-h1,
-h2 {
-  color: var(--brand-ink);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  text-shadow: 0 0 14px var(--glow);
 }
 
 /* ---- Hooks used by the building blocks (web/src/components/ui) ---- */
 
 .app-bar {
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 0 18px rgba(34, 211, 238, 0.15);
 }
 .app-bar .app-name {
   color: var(--brand-ink);
-  text-shadow: 0 0 12px var(--glow);
 }
 
-.card {
-  backdrop-filter: blur(4px);
+/* The small coral square before the app name, like the mock's logo mark */
+.app-bar .app-name::before {
+  content: "";
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.5rem;
+  border-radius: 0.2rem;
+  background: var(--accent);
 }
 
 .btn {
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.01em;
 }
 .btn-primary {
-  background: rgba(34, 211, 238, 0.16);
-  border: 1px solid rgba(34, 211, 238, 0.7);
-  box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
+  background: var(--accent);
+  box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3);
 }
 
 /* Short field labels only (checkbox sentences stay in normal case) */
 .field-label {
-  color: var(--brand-ink);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: 0.75rem;
+  color: var(--ink);
+  font-size: 0.8rem;
+}
+
+/* Step tracker + bottom tab bar (PageShell) */
+.step-track {
+  border-bottom: 1px solid var(--line);
+  background: var(--brand);
+}
+.tab-bar {
+  border-top: 1px solid var(--line);
+  background: var(--brand);
+}
+
+/* Big score block on the results screen */
+.score-hero {
+  background: linear-gradient(180deg, rgba(255, 77, 109, 0.14), rgba(255, 77, 109, 0.03));
+  border: 1px solid var(--line);
 }

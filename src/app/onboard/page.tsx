@@ -7,11 +7,17 @@ import { saveOnboarding } from "./actions";
 
 export const metadata: Metadata = { title: "Get to know me" };
 
+const LEVELS = [
+  { value: "beginner", label: "Beginner" },
+  { value: "intermediate", label: "Intermediate" },
+  { value: "advanced", label: "Advanced" },
+] as const;
+
 // Screen 1 of 4: who the app is for. Prefilled from mission.config.ts; saved
 // to data/profile.json. Home redirects here until it's done.
 export default function OnboardPage() {
   return (
-    <PageShell title="Get to know me" intro="Step 1 of 4: a few details, once. The app uses them to pitch its practice questions.">
+    <PageShell title="Tell us about yourself" intro="We'll personalize your interpretability practice." step={1}>
       <Card className="max-w-xl">
         <Suspense fallback={<p className="text-ink-muted">Loading…</p>}>
           <OnboardForm />
@@ -34,7 +40,7 @@ async function OnboardForm() {
   return (
     <form action={saveOnboarding} className="grid gap-5">
       <TextField
-        label="Learner's name or nickname"
+        label="Your name"
         name="name"
         required
         maxLength={40}
@@ -42,46 +48,54 @@ async function OnboardForm() {
         autoComplete="off"
       />
       <TextField
-        label="About the learner (optional)"
-        name="persona"
-        maxLength={200}
-        defaultValue={defaults.persona}
-        hint="e.g. a student new to attention heads — used to pitch the questions."
-        autoComplete="off"
-      />
-      <TextField
-        label="Why are they learning this? (optional)"
-        name="goal"
-        maxLength={200}
-        defaultValue={defaults.goal}
-        hint="e.g. to feel confident on next week's quiz."
-        autoComplete="off"
-      />
-      <TextField
-        label="What they're learning"
+        label="What you're learning"
         name="topic"
         maxLength={120}
         defaultValue={defaults.topic}
         autoComplete="off"
       />
+      <TextField
+        label="Your goal"
+        name="goal"
+        maxLength={200}
+        defaultValue={defaults.goal}
+        hint="e.g. see how a transformer actually computes an answer."
+        autoComplete="off"
+      />
+      <TextField
+        label="About you (optional)"
+        name="persona"
+        maxLength={200}
+        defaultValue={defaults.persona}
+        hint="e.g. a student who knows basic ML fundamentals — used to pitch the questions."
+        autoComplete="off"
+      />
+      <fieldset className="grid gap-2">
+        <legend className="field-label font-medium text-ink">Current level</legend>
+        <div className="flex flex-wrap gap-2">
+          {LEVELS.map((l) => (
+            <label
+              key={l.value}
+              className="cursor-pointer rounded-full border border-line bg-surface-muted px-4 py-1.5 text-sm font-semibold text-ink-muted has-checked:border-accent has-checked:bg-accent has-checked:text-accent-ink"
+            >
+              <input
+                type="radio"
+                name="level"
+                value={l.value}
+                defaultChecked={defaults.level === l.value}
+                className="sr-only"
+              />
+              {l.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <div className="grid gap-2">
-        <label htmlFor="level" className="field-label">
-          Level
-        </label>
-        <select
-          id="level"
-          name="level"
-          defaultValue={defaults.level}
-          className="rounded-control border border-line bg-surface-muted px-3 py-2 text-ink"
-        >
-          <option value="beginner">Beginner</option>
-          <option value="intermediate">Intermediate</option>
-          <option value="advanced">Advanced</option>
-        </select>
+        <Button type="submit" size="lg" data-step="save-profile">
+          Save &amp; Continue →
+        </Button>
+        <p className="text-center text-xs text-ink-muted">Your data stays on your device.</p>
       </div>
-      <Button type="submit" size="lg" data-step="save-profile">
-        Save and continue
-      </Button>
     </form>
   );
 }

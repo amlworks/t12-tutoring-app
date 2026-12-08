@@ -15,7 +15,7 @@ export default function ResultsPage({ params }: PageProps<"/sessions/[id]/result
   return (
     <Suspense
       fallback={
-        <PageShell title="How did I do">
+        <PageShell title="How did I do" step={4} dark>
           <p className="text-ink-muted">Loading…</p>
         </PageShell>
       }
@@ -45,14 +45,22 @@ async function Results({ id }: { id: string }) {
   const resultsFeatures = features.filter((f) => f.Results);
 
   return (
-    <PageShell title="How did I do" intro={`Step 4 of 4: ${session.material.title || "your practice set"}.`}>
+    <PageShell title="How did I do" intro={session.material.title || "Your practice set."} step={4} dark>
       {!ready ? (
         <EvaluatingAnswers sessionId={id} status={results.status} error={results.error} />
       ) : (
         <div className="grid gap-6">
-          <Card>
+          <Card className="score-hero text-center">
             <div className="grid gap-4" data-step="results-summary">
-              <ProgressDots states={questions.map((q) => byId.get(q.id)?.result ?? "upcoming")} />
+              <p className="text-xs font-bold uppercase tracking-widest text-ink-muted">Session complete</p>
+              <p className="font-display text-6xl font-bold text-ink">
+                {questions.filter((q) => byId.get(q.id)?.result === "right").length}
+                <span className="text-2xl text-ink-muted">/{questions.length}</span>
+              </p>
+              <ProgressDots
+                className="justify-center"
+                states={questions.map((q) => byId.get(q.id)?.result ?? "upcoming")}
+              />
               {results.summary && <p className="text-lg text-ink">{results.summary}</p>}
             </div>
           </Card>
@@ -112,7 +120,7 @@ async function Results({ id }: { id: string }) {
           <div className="flex flex-wrap gap-3">
             <form action={tryNewSet.bind(null, id)}>
               <Button type="submit" size="lg">
-                Try a new set on this material
+                Practice Again →
               </Button>
             </form>
             <ButtonLink href="/sessions/new" size="lg" variant="secondary">

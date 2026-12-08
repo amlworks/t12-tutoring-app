@@ -16,7 +16,7 @@ export default function PracticePage({ params }: PageProps<"/sessions/[id]/pract
   return (
     <Suspense
       fallback={
-        <PageShell title="Practice">
+        <PageShell title="Practice" step={3} dark>
           <p className="text-ink-muted">Loading…</p>
         </PageShell>
       }
@@ -36,7 +36,7 @@ async function Practice({ id }: { id: string }) {
   const practiceFeatures = features.filter((f) => f.Practice);
 
   return (
-    <PageShell title={session.material.title || "Practice"} intro="Step 3 of 4: answer what you can — your try is what counts.">
+    <PageShell title={session.material.title || "Practice"} intro="Answer what you can — your try is what counts." step={3} dark>
       {!ready ? (
         <StartingPractice sessionId={id} status={practice.status} error={practice.error} count={mission.practice.count} />
       ) : (
@@ -48,7 +48,9 @@ async function Practice({ id }: { id: string }) {
                 <fieldset key={q.id} data-question-type={q.type} className="card rounded-card border border-line bg-surface p-5 sm:p-6">
                   <legend className="sr-only">Question {q.position}</legend>
                   <div className="mb-3 flex flex-wrap items-center gap-2">
-                    <span className="font-display font-semibold text-ink">Question {q.position}</span>
+                    <span className="font-display font-semibold text-accent">
+                      Question {q.position} of {practice.questions.length}
+                    </span>
                     {q.check_status === "flagged" && <Badge tone="warning">Needs a look</Badge>}
                   </div>
                   <p className="text-ink">{q.prompt}</p>
@@ -107,7 +109,7 @@ async function Practice({ id }: { id: string }) {
 
           <div>
             <Button type="submit" size="lg" data-step="submit-answers">
-              How did I do?
+              Submit Answers →
             </Button>
           </div>
         </form>

@@ -59,8 +59,8 @@ function Row({ token, row }: { token: string; row: number[] }) {
           title={`${token} → ${TOKENS[j]}: ${Math.round(w * 100)}%`}
           className="flex h-12 items-center justify-center rounded-sm font-mono text-xs"
           style={{
-            backgroundColor: `rgba(34, 211, 238, ${0.06 + w * 0.85})`,
-            color: w > 0.45 ? "#e8faff" : "#8ec5d6",
+            backgroundColor: `rgba(255, 77, 109, ${0.06 + w * 0.85})`,
+            color: w > 0.45 ? "#ffffff" : "#9aa3cc",
           }}
         >
           {w >= 0.05 ? `${Math.round(w * 100)}` : ""}

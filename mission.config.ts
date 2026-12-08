@@ -42,5 +42,5 @@ export const mission: MissionConfig = {
   },
   feedback: { tone: "encouraging" },
   features: ["attention-game", "attention-map"],
-  theme: { accent: "#00d8ff" },
+  theme: { accent: "#ff4d6d" },
 };

@@ -14,8 +14,9 @@ export const metadata: Metadata = { title: "What I'm studying" };
 export default function NewSessionPage() {
   return (
     <PageShell
-      title="What I'm studying"
-      intro={`Step 2 of 4: ${mission.material.prompt}`}
+      title="Load your study material"
+      intro={mission.material.prompt}
+      step={2}
     >
       <Card className="max-w-xl">
         <Suspense fallback={<p className="text-ink-muted">Loading…</p>}>
@@ -32,11 +33,16 @@ async function MaterialGate() {
   return (
     <div className="grid gap-5">
       <MaterialForm kinds={mission.material.kinds} />
-      <div className="rounded-control border border-line bg-surface-muted p-4">
-        <p className="mb-2 text-sm text-ink-muted">Nothing handy? Try the bundled sample material.</p>
+      <div className="rounded-card border border-accent bg-accent-soft p-4">
+        <p className="text-xs font-bold uppercase tracking-wide text-accent">Source</p>
+        <p className="mt-1 font-semibold text-ink">A tiny transformer reads &ldquo;The cat sat on&rdquo;</p>
+        <p className="mb-3 mt-1 text-sm text-ink-muted">
+          Nothing handy? Use the bundled sample material — tokens, the residual stream, attention
+          heads, induction heads and the logit lens, all built from one small prompt.
+        </p>
         <form action={useSample}>
-          <Button variant="secondary" type="submit" data-step="use-sample">
-            Use the sample material
+          <Button type="submit" data-step="use-sample">
+            Use the sample material →
           </Button>
         </form>
       </div>

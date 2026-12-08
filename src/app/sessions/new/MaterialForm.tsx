@@ -125,7 +125,7 @@ export function MaterialForm({ kinds }: { kinds: string[] }) {
       {status.kind === "working" && <Notice>{status.message}</Notice>}
 
       <Button type="submit" size="lg" disabled={working}>
-        {working ? "Working…" : "Continue"}
+        {working ? "Working…" : "Start Practice →"}
       </Button>
     </form>
   );
