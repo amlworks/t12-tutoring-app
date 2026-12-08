@@ -4,67 +4,45 @@
  * only use these names (bg-surface, text-ink, shadow-card, ...) and the class
  * hooks at the bottom (.btn, .field-label, .card, .app-bar).
  *
- * Look: light cards on a warm page with a coral-pink accent, and dark navy
- * "focus mode" screens for Practice and Results (the .screen-dark hooks below
- * swap the same tokens). Fonts are chosen in fonts.ts; the app name is in
- * brand.ts.
+ * Look: Lensify, from the T12 Prototype frame on the Miro board. Lavender
+ * page, white rounded cards, violet as the main color and teal for back
+ * links and hints. Built phone-first.
  */
 
 :root {
   color-scheme: light;
 
-  /* Page and surfaces: warm off-white behind white cards */
-  --page: #f2f1ec;
+  /* Page and surfaces */
+  --page: #f4f3ff;
   --surface: #ffffff;
-  --surface-muted: #f7f6f2;
-  --line: #e6e3da;
+  --surface-muted: #f4f3ff;
+  --line: #e8e6ff;
 
   /* Text */
-  --ink: #1c1c28;
-  --ink-muted: #71717f;
+  --ink: #1e1b4b;
+  --ink-muted: #4a4575;
 
-  /* Brand: the app bar; the accent comes from mission.config.ts */
+  /* Brand: the app bar and violet accent */
   --brand: #ffffff;
-  --brand-ink: #1c1c28;
-  --accent: var(--mission-accent, #ff4d6d); /* set from mission.config.ts on <html> */
-  --accent-ink: #ffffff; /* text on accent buttons */
-  --accent-soft: rgba(255, 77, 109, 0.1);
-  --glow: rgba(255, 77, 109, 0.35);
+  --brand-ink: #5b4cf5;
+  --accent: var(--mission-accent, #5b4cf5); /* set from mission.config.ts on <html> */
+  --accent-ink: #ffffff;
+  --accent-soft: #ede9ff;
+  --glow: rgba(91, 76, 245, 0.3);
+
+  /* Second color: back links, hints, praise */
+  --teal: #0d9488;
 
   /* Meaning (also used for grading results, decision 003) */
-  --success: #16a34a;
-  --success-soft: rgba(22, 163, 74, 0.1);
-  --warning: #d97706;
-  --warning-soft: rgba(217, 119, 6, 0.12);
-  --danger: #dc2626;
-  --danger-soft: rgba(220, 38, 38, 0.1);
+  --success: #22c55e;
+  --success-soft: rgba(34, 197, 94, 0.12);
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.12);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.1);
 
   /* Keyboard focus ring */
-  --focus: #ff4d6d;
-}
-
-/* Practice and Results run in dark "focus mode": wrap the screen in
-   .screen-dark and the same token names resolve to the navy palette. */
-.screen-dark {
-  color-scheme: dark;
-  --page: #0e1330;
-  --surface: #1a2050;
-  --surface-muted: #141a3e;
-  --line: rgba(255, 255, 255, 0.14);
-  --ink: #f4f6ff;
-  --ink-muted: #9aa3cc;
-  --brand: #0b0f28;
-  --brand-ink: #f4f6ff;
-  --accent-soft: rgba(255, 77, 109, 0.16);
-  --success: #34d399;
-  --success-soft: rgba(52, 211, 153, 0.14);
-  --warning: #fbbf24;
-  --warning-soft: rgba(251, 191, 36, 0.14);
-  --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.14);
-  --shadow-card: none;
-  background: var(--page);
-  color: var(--ink);
+  --focus: #5b4cf5;
 }
 
 /*
@@ -87,6 +65,7 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
+  --color-teal: var(--teal);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
   --color-warning: var(--warning);
@@ -100,16 +79,15 @@
   --font-display: var(--font-heading);
   --font-mono: var(--font-code);
 
-  /* Corners: soft, roomy cards like the reference mock */
+  /* Corners: the prototype's rounded-xl controls and rounded-2xl cards */
   --radius-control: 0.75rem;
-  --radius-card: 1.25rem;
+  --radius-card: 1rem;
 
-  /* Effects: a quiet card shadow; accent glow reserved for the current step */
-  --shadow-card: 0 1px 2px rgba(20, 20, 40, 0.05), 0 10px 30px rgba(20, 20, 40, 0.07);
-  --shadow-glow: 0 0 0 1px var(--glow), 0 6px 20px var(--glow);
+  /* Effects */
+  --shadow-card: 0 4px 6px -1px rgba(30, 27, 75, 0.08), 0 2px 4px -2px rgba(30, 27, 75, 0.06);
+  --shadow-glow: 0 0 0 3px var(--glow);
 }
 
-/* Page background */
 body {
   background-color: var(--page);
 }
@@ -123,43 +101,16 @@ body {
   color: var(--brand-ink);
 }
 
-/* The small coral square before the app name, like the mock's logo mark */
-.app-bar .app-name::before {
-  content: "";
-  display: inline-block;
-  width: 0.7rem;
-  height: 0.7rem;
-  margin-right: 0.5rem;
-  border-radius: 0.2rem;
-  background: var(--accent);
+h1 {
+  color: var(--accent);
 }
 
-.btn {
-  letter-spacing: 0.01em;
-}
 .btn-primary {
   background: var(--accent);
-  box-shadow: 0 8px 20px rgba(255, 77, 109, 0.3);
 }
 
-/* Short field labels only (checkbox sentences stay in normal case) */
 .field-label {
-  color: var(--ink);
-  font-size: 0.8rem;
-}
-
-/* Step tracker + bottom tab bar (PageShell) */
-.step-track {
-  border-bottom: 1px solid var(--line);
-  background: var(--brand);
-}
-.tab-bar {
-  border-top: 1px solid var(--line);
-  background: var(--brand);
-}
-
-/* Big score block on the results screen */
-.score-hero {
-  background: linear-gradient(180deg, rgba(255, 77, 109, 0.14), rgba(255, 77, 109, 0.03));
-  border: 1px solid var(--line);
+  color: #2d2a5b;
+  font-size: 0.75rem;
+  font-weight: 700;
 }

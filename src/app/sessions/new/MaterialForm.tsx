@@ -67,21 +67,20 @@ export function MaterialForm({ kinds }: { kinds: string[] }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-5">
+    <form onSubmit={onSubmit} className="grid gap-3">
       {allowText && (
         <div className="grid gap-2">
-          <label htmlFor="text" className="text-sm font-medium text-ink">
-            {mission.material.prompt}
+          <label htmlFor="text" className="text-[15px] font-bold text-ink">
+            Paste your notes
           </label>
           <textarea
             id="text"
             name="text"
-            rows={7}
+            rows={4}
             disabled={working}
-            placeholder={mission.material.examples}
-            className="rounded-control border border-line bg-surface px-3 py-2 text-ink placeholder:text-ink-muted focus:border-accent"
+            placeholder="Paste notes on neural nets or interpretability…"
+            className="resize-none rounded-control border border-line bg-surface-muted p-3 text-sm text-ink placeholder:text-ink-muted focus:border-accent"
           />
-          <p className="text-sm text-ink-muted">{mission.material.examples}</p>
         </div>
       )}
 
@@ -124,8 +123,8 @@ export function MaterialForm({ kinds }: { kinds: string[] }) {
       {status.kind === "error" && <Notice tone="danger">{status.message}</Notice>}
       {status.kind === "working" && <Notice>{status.message}</Notice>}
 
-      <Button type="submit" size="lg" disabled={working}>
-        {working ? "Working…" : "Start Practice →"}
+      <Button type="submit" variant="secondary" className="w-full rounded-card font-bold" disabled={working}>
+        {working ? "Working…" : "Use my notes →"}
       </Button>
     </form>
   );

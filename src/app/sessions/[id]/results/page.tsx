@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import { Button, ButtonLink, Card, Notice, PageShell, ProgressDots, ResultBadge } from "@/components/ui";
-import { getSession, type Session } from "@/lib/store";
+import { Button, ButtonLink, Card, PageShell, ProgressDots } from "@/components/ui";
+import { getProfile, getSession, type ResultKind, type Session } from "@/lib/store";
 import { features } from "@/features";
 import { EvaluatingAnswers } from "./EvaluatingAnswers";
 import { tryNewSet } from "./actions";
@@ -15,7 +15,7 @@ export default function ResultsPage({ params }: PageProps<"/sessions/[id]/result
   return (
     <Suspense
       fallback={
-        <PageShell title="How did I do" step={4} dark>
+        <PageShell title="How did I do" step={4} back="/">
           <p className="text-ink-muted">Loading…</p>
         </PageShell>
       }
@@ -34,6 +34,21 @@ function learnerAnswer(q: (Session["practice"]["questions"])[number], raw: strin
   return answer;
 }
 
+const RESULT_LABEL: Record<ResultKind, string> = {
+  right: "Right",
+  almost: "Almost",
+  not_yet: "Not yet",
+  skipped: "Skipped",
+  needs_look: "Needs a look",
+};
+const RESULT_COLOR: Record<ResultKind, string> = {
+  right: "text-success",
+  almost: "text-warning",
+  not_yet: "text-danger",
+  skipped: "text-ink-muted",
+  needs_look: "text-warning",
+};
+
 async function Results({ id }: { id: string }) {
   const session = await getSession(id);
   if (!session) notFound();
@@ -44,45 +59,39 @@ async function Results({ id }: { id: string }) {
   const byId = new Map(results.items.map((i) => [i.question_id, i]));
   const resultsFeatures = features.filter((f) => f.Results);
 
+  const profile = await getProfile();
+  const right = questions.filter((q) => byId.get(q.id)?.result === "right").length;
+  const cheer = right / Math.max(questions.length, 1) >= 0.6 ? "Great work" : "Good try";
+
   return (
-    <PageShell title="How did I do" intro={session.material.title || "Your practice set."} step={4} dark>
+    <PageShell step={4} back="/">
       {!ready ? (
         <EvaluatingAnswers sessionId={id} status={results.status} error={results.error} />
       ) : (
-        <div className="grid gap-6">
-          <Card className="score-hero text-center">
-            <div className="grid gap-4" data-step="results-summary">
-              <p className="text-xs font-bold uppercase tracking-widest text-ink-muted">Session complete</p>
-              <p className="font-display text-6xl font-bold text-ink">
-                {questions.filter((q) => byId.get(q.id)?.result === "right").length}
-                <span className="text-2xl text-ink-muted">/{questions.length}</span>
-              </p>
-              <ProgressDots
-                className="justify-center"
-                states={questions.map((q) => byId.get(q.id)?.result ?? "upcoming")}
-              />
-              {results.summary && <p className="text-lg text-ink">{results.summary}</p>}
-            </div>
-          </Card>
+        <div className="grid gap-3">
+          <div className="text-center" data-step="results-summary">
+            <p className="font-display text-[44px] font-bold text-accent">
+              {right} / {questions.length}
+            </p>
+            <p className="text-lg font-bold text-teal">
+              {cheer}
+              {profile?.learnerName ? `, ${profile.learnerName}` : ""}!
+            </p>
+            <ProgressDots className="mt-2 justify-center" states={questions.map((q) => byId.get(q.id)?.result ?? "upcoming")} />
+            {results.summary && <p className="mt-2 text-sm text-ink-muted">{results.summary}</p>}
+          </div>
 
-          {resultsFeatures.map((f) => (f.Results ? <f.Results key={f.id} session={session} /> : null))}
-
-          <div className="grid gap-4">
+          <Card className="grid gap-2 p-4 sm:p-4">
+            <b className="text-[16px] text-ink">Your answers</b>
             {questions.map((q) => {
               const item = byId.get(q.id);
               return (
-                <Card key={q.id} title={`Question ${q.position}`} aside={item ? <ResultBadge result={item.result} /> : undefined}>
-                  <p className="text-ink">{q.prompt}</p>
-                  {q.choices && (
-                    <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2">
-                      {Object.entries(q.choices).map(([letter, text]) => (
-                        <li key={letter} className="rounded-control border border-line px-3 py-1.5">
-                          <span className="font-semibold">{letter}.</span> {text}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  <dl className="mt-3 grid gap-1 text-sm">
+                <details key={q.id} className="group border-b border-line pb-2 text-sm last:border-0 last:pb-0">
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-3">
+                    <span className="line-clamp-1 text-ink">{q.prompt}</span>
+                    {item && <span className={`shrink-0 font-bold ${RESULT_COLOR[item.result]}`}>{RESULT_LABEL[item.result]}</span>}
+                  </summary>
+                  <dl className="mt-2 grid gap-1 text-xs">
                     <div>
                       <dt className="inline text-ink-muted">Your answer: </dt>
                       <dd className="inline text-ink">{learnerAnswer(q, item?.learner_answer)}</dd>
@@ -102,31 +111,34 @@ async function Results({ id }: { id: string }) {
                       <dd className="inline text-ink">{q.explanation}</dd>
                     </div>
                   </dl>
-                </Card>
+                </details>
               );
             })}
-          </div>
+          </Card>
+
+          {resultsFeatures.map((f) => (f.Results ? <f.Results key={f.id} session={session} /> : null))}
 
           {results.next_steps.length > 0 && (
-            <Notice title="Practice next">
-              <ul className="list-inside list-disc">
+            <div className="rounded-card bg-accent-soft p-3">
+              <b className="text-sm text-accent">Try next</b>
+              <ul className="mt-2 grid gap-1 text-xs text-ink">
                 {results.next_steps.map((s) => (
-                  <li key={s}>{s}</li>
+                  <li key={s} className="rounded-control bg-surface px-3 py-2">
+                    {s}
+                  </li>
                 ))}
               </ul>
-            </Notice>
+            </div>
           )}
 
-          <div className="flex flex-wrap gap-3">
-            <form action={tryNewSet.bind(null, id)}>
-              <Button type="submit" size="lg">
-                Practice Again →
-              </Button>
-            </form>
-            <ButtonLink href="/sessions/new" size="lg" variant="secondary">
-              Start a new session
-            </ButtonLink>
-          </div>
+          <form action={tryNewSet.bind(null, id)}>
+            <Button type="submit" size="lg" className="w-full font-bold">
+              Practice again →
+            </Button>
+          </form>
+          <ButtonLink href="/sessions/new" variant="quiet" className="w-full">
+            Start a new session
+          </ButtonLink>
         </div>
       )}
     </PageShell>

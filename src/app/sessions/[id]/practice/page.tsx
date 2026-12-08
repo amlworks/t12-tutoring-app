@@ -16,7 +16,7 @@ export default function PracticePage({ params }: PageProps<"/sessions/[id]/pract
   return (
     <Suspense
       fallback={
-        <PageShell title="Practice" step={3} dark>
+        <PageShell title="Practice" step={3} back="/sessions/new">
           <p className="text-ink-muted">Loading…</p>
         </PageShell>
       }
@@ -36,32 +36,36 @@ async function Practice({ id }: { id: string }) {
   const practiceFeatures = features.filter((f) => f.Practice);
 
   return (
-    <PageShell title={session.material.title || "Practice"} intro="Answer what you can — your try is what counts." step={3} dark>
+    <PageShell step={3} back="/sessions/new">
       {!ready ? (
         <StartingPractice sessionId={id} status={practice.status} error={practice.error} count={mission.practice.count} />
       ) : (
-        <form action={submitAnswers.bind(null, id)} className="grid gap-6">
-          <div className="grid gap-4">
+        <form action={submitAnswers.bind(null, id)} className="grid gap-3">
+          <div className="flex justify-between text-xs font-bold">
+            <span className="text-accent">Game · Guess which head looks where</span>
+            <span className="text-ink-muted">{practice.questions.length} questions</span>
+          </div>
+          <div className="grid gap-3">
             {practice.questions.map((q) => {
               const name = `q_${q.id}`;
               return (
-                <fieldset key={q.id} data-question-type={q.type} className="card rounded-card border border-line bg-surface p-5 sm:p-6">
+                <fieldset key={q.id} data-question-type={q.type} className="card rounded-card bg-surface p-4 shadow-card">
                   <legend className="sr-only">Question {q.position}</legend>
                   <div className="mb-3 flex flex-wrap items-center gap-2">
-                    <span className="font-display font-semibold text-accent">
-                      Question {q.position} of {practice.questions.length}
+                    <span className="text-xs font-bold text-accent">
+                      {q.position} of {practice.questions.length}
                     </span>
                     {q.check_status === "flagged" && <Badge tone="warning">Needs a look</Badge>}
                   </div>
-                  <p className="text-ink">{q.prompt}</p>
+                  <p className="text-[16px] font-bold text-ink">{q.prompt}</p>
 
                   {q.type === "multiple_choice" && q.choices && (
-                    <div className="mt-3 grid gap-1 text-sm sm:grid-cols-2">
+                    <div className="mt-3 grid gap-1 text-sm">
                       {Object.entries(q.choices).map(([letter, text]) => (
-                        <label key={letter} className="flex items-center gap-2 rounded-control border border-line px-3 py-1.5 text-ink has-checked:border-accent has-checked:bg-accent-soft">
-                          <input type="radio" name={name} value={letter} className="accent-accent" />
+                        <label key={letter} className="relative flex cursor-pointer items-center gap-2 rounded-control border-2 border-line p-2 text-ink has-focus-visible:shadow-glow has-checked:border-accent has-checked:bg-accent has-checked:font-bold has-checked:text-accent-ink">
+                          <input type="radio" name={name} value={letter} className="absolute inset-0 z-10 cursor-pointer opacity-0" />
                           <span>
-                            <span className="font-semibold">{letter}.</span> {text}
+                            <span>{letter})</span> {text}
                           </span>
                         </label>
                       ))}
@@ -72,7 +76,7 @@ async function Practice({ id }: { id: string }) {
                       name={name}
                       autoComplete="off"
                       placeholder="Your answer"
-                      className="mt-3 h-11 max-w-xs rounded-control border border-line bg-surface px-3 text-ink placeholder:text-ink-muted focus:border-accent"
+                      className="mt-3 h-11 w-full rounded-control border border-line bg-surface-muted px-3 text-ink placeholder:text-ink-muted focus:border-accent"
                     />
                   )}
                   {(q.type === "short_answer" || q.type === "scenario") && (
@@ -80,16 +84,16 @@ async function Practice({ id }: { id: string }) {
                       name={name}
                       rows={3}
                       placeholder="Your answer"
-                      className="mt-3 w-full rounded-control border border-line bg-surface px-3 py-2 text-ink placeholder:text-ink-muted focus:border-accent"
+                      className="mt-3 w-full resize-none rounded-control border border-line bg-surface-muted p-3 text-ink placeholder:text-ink-muted focus:border-accent"
                     />
                   )}
                   {q.type === "flashcard" && <FlashcardInput name={name} answer={q.answer} />}
 
-                  <div className="mt-3 flex flex-wrap items-center gap-4">
+                  <div className="mt-3 grid gap-3">
                     {q.hint && (
                       <details className="text-sm">
-                        <summary className="cursor-pointer font-medium text-accent">Show hint</summary>
-                        <p className="mt-1 text-ink-muted">{q.hint}</p>
+                        <summary className="inline-block cursor-pointer list-none rounded-full border-2 border-teal px-4 py-1 font-bold text-teal">Hint</summary>
+                        <p className="mt-1 text-xs italic text-ink-muted">{q.hint}</p>
                       </details>
                     )}
                     {practiceFeatures.map((f) => (f.Practice ? <f.Practice key={f.id} question={q} /> : null))}
@@ -108,7 +112,7 @@ async function Practice({ id }: { id: string }) {
           )}
 
           <div>
-            <Button type="submit" size="lg" data-step="submit-answers">
+            <Button type="submit" size="lg" className="w-full font-bold" data-step="submit-answers">
               Submit Answers →
             </Button>
           </div>

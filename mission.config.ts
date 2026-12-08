@@ -22,8 +22,8 @@ export interface MissionConfig {
 }
 
 export const mission: MissionConfig = {
-  appName: "Inside the Transformer",
-  tagline: "Learn interpretability by looking inside a tiny model.",
+  appName: "Lensify",
+  tagline: "See inside a transformer. Watch what each attention head looks at, one token at a time.",
   learner: {
     name: "Sam",
     persona: "a student who knows basic ML fundamentals but is new to attention",
@@ -42,5 +42,5 @@ export const mission: MissionConfig = {
   },
   feedback: { tone: "encouraging" },
   features: ["attention-game", "attention-map"],
-  theme: { accent: "#ff4d6d" },
+  theme: { accent: "#5b4cf5" },
 };

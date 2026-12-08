@@ -14,15 +14,18 @@ const LEVELS = [
 ] as const;
 
 // Screen 1 of 4: who the app is for. Prefilled from mission.config.ts; saved
-// to data/profile.json. Home redirects here until it's done.
+// to data/profile.json.
 export default function OnboardPage() {
   return (
-    <PageShell title="Tell us about yourself" intro="We'll personalize your interpretability practice." step={1}>
-      <Card className="max-w-xl">
-        <Suspense fallback={<p className="text-ink-muted">Loading…</p>}>
-          <OnboardForm />
-        </Suspense>
-      </Card>
+    <PageShell
+      title="Get to know you"
+      intro="One form, five fields, saved once. Lensify pitches questions from it."
+      step={1}
+      back="/"
+    >
+      <Suspense fallback={<p className="text-ink-muted">Loading…</p>}>
+        <OnboardForm />
+      </Suspense>
     </PageShell>
   );
 }
@@ -38,64 +41,30 @@ async function OnboardForm() {
   };
 
   return (
-    <form action={saveOnboarding} className="grid gap-5">
-      <TextField
-        label="Your name"
-        name="name"
-        required
-        maxLength={40}
-        defaultValue={defaults.name}
-        autoComplete="off"
-      />
-      <TextField
-        label="What you're learning"
-        name="topic"
-        maxLength={120}
-        defaultValue={defaults.topic}
-        autoComplete="off"
-      />
-      <TextField
-        label="Your goal"
-        name="goal"
-        maxLength={200}
-        defaultValue={defaults.goal}
-        hint="e.g. see how a transformer actually computes an answer."
-        autoComplete="off"
-      />
-      <TextField
-        label="About you (optional)"
-        name="persona"
-        maxLength={200}
-        defaultValue={defaults.persona}
-        hint="e.g. a student who knows basic ML fundamentals — used to pitch the questions."
-        autoComplete="off"
-      />
-      <fieldset className="grid gap-2">
-        <legend className="field-label font-medium text-ink">Current level</legend>
-        <div className="flex flex-wrap gap-2">
-          {LEVELS.map((l) => (
-            <label
-              key={l.value}
-              className="cursor-pointer rounded-full border border-line bg-surface-muted px-4 py-1.5 text-sm font-semibold text-ink-muted has-checked:border-accent has-checked:bg-accent has-checked:text-accent-ink"
-            >
-              <input
-                type="radio"
-                name="level"
-                value={l.value}
-                defaultChecked={defaults.level === l.value}
-                className="sr-only"
-              />
-              {l.label}
-            </label>
-          ))}
-        </div>
-      </fieldset>
-      <div className="grid gap-2">
-        <Button type="submit" size="lg" data-step="save-profile">
-          Save &amp; Continue →
-        </Button>
-        <p className="text-center text-xs text-ink-muted">Your data stays on your device.</p>
-      </div>
+    <form action={saveOnboarding} className="grid gap-4">
+      <Card className="grid gap-3 p-4 sm:p-4">
+        <TextField label="Name" name="name" required maxLength={40} defaultValue={defaults.name} autoComplete="off" />
+        <TextField label="Who you are" name="persona" maxLength={200} defaultValue={defaults.persona} autoComplete="off" />
+        <TextField label="Goal" name="goal" maxLength={200} defaultValue={defaults.goal} autoComplete="off" />
+        <TextField label="Topic" name="topic" maxLength={120} defaultValue={defaults.topic} autoComplete="off" />
+        <fieldset className="grid gap-2">
+          <legend className="field-label mb-2">Level</legend>
+          <div className="flex flex-wrap gap-2">
+            {LEVELS.map((l) => (
+              <label
+                key={l.value}
+                className="cursor-pointer rounded-full bg-accent-soft px-3 py-1 text-xs font-bold text-accent has-checked:bg-accent has-checked:text-accent-ink"
+              >
+                <input type="radio" name="level" value={l.value} defaultChecked={defaults.level === l.value} className="sr-only" />
+                {l.label}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </Card>
+      <Button type="submit" size="lg" className="h-14 w-full rounded-card font-bold" data-step="save-profile">
+        Continue →
+      </Button>
     </form>
   );
 }

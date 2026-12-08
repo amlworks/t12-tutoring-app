@@ -13,7 +13,7 @@ export default function MaterialPage({ params }: PageProps<"/sessions/[id]/mater
   return (
     <Suspense
       fallback={
-        <PageShell title="What I'm studying" step={2}>
+        <PageShell title="What I'm studying" step={2} back="/onboard">
           <p className="text-ink-muted">Loading…</p>
         </PageShell>
       }
@@ -35,8 +35,9 @@ async function Material({ id }: { id: string }) {
       title={material.title || "What I'm studying"}
       intro="What the app found in your material."
       step={2}
+      back="/onboard"
     >
-      <div className="grid gap-6">
+      <div className="grid gap-4">
         {!ready ? (
           <ReadingMaterial sessionId={id} status={material.status} error={material.error} />
         ) : (
@@ -46,21 +47,21 @@ async function Material({ id }: { id: string }) {
                 <p>{material.summary}</p>
               </Notice>
             )}
-            <Card title={`Key ideas (${material.key_ideas.length})`} aside="Practice comes from these">
+            <Card title={`Key ideas Lensify picked out (${material.key_ideas.length})`} className="p-4 sm:p-4">
               <ol className="grid gap-3">
                 {material.key_ideas.map((k, i) => (
                   <li key={k.id} className="flex gap-3">
-                    <span className="font-display font-semibold text-accent">{i + 1}.</span>
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-bold text-accent">{i + 1}</span>
                     <span>
                       <span className="font-medium text-ink">{k.title}.</span>{" "}
-                      <span className="text-ink-muted">{k.explanation}</span>
+                      <span className="text-sm text-ink-muted">{k.explanation}</span>
                     </span>
                   </li>
                 ))}
               </ol>
             </Card>
             <div>
-              <ButtonLink href={`/sessions/${id}/practice`} size="lg" data-step="start-practice">
+              <ButtonLink href={`/sessions/${id}/practice`} size="lg" className="h-14 w-full rounded-card font-bold" data-step="start-practice">
                 Start Practice →
               </ButtonLink>
             </div>

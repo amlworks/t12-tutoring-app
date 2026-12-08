@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { Badge, ButtonLink, Card, PageShell } from "@/components/ui";
+import { Badge, ButtonLink, Card, EyeIcon, PageShell } from "@/components/ui";
 import { getProfile, listSessions, getSession } from "@/lib/store";
 import { APP_NAME, APP_TAGLINE } from "@/theme/brand";
 
@@ -25,7 +24,7 @@ async function sessionHref(id: string): Promise<string> {
 
 async function HomeContent() {
   const profile = await getProfile();
-  if (!profile) redirect("/onboard");
+  if (!profile) return <Welcome />;
 
   const sessions = await listSessions();
   const date = (iso: string) =>
@@ -43,8 +42,8 @@ async function HomeContent() {
     >
       <div className="grid gap-6">
         <div>
-          <ButtonLink href="/sessions/new" size="lg">
-            Start a new session
+          <ButtonLink href="/sessions/new" size="lg" className="h-14 w-full rounded-card font-bold">
+            Start a new session →
           </ButtonLink>
         </div>
         {sessions.length === 0 ? (
@@ -79,5 +78,30 @@ async function HomeContent() {
         )}
       </div>
     </PageShell>
+  );
+}
+
+/** First visit: the Lensify welcome screen. */
+function Welcome() {
+  return (
+    <main className="flex flex-1 flex-col items-center justify-center bg-accent p-8 text-center">
+      <div className="mx-auto flex w-full max-w-md flex-col items-center gap-6">
+        <div className="flex size-24 items-center justify-center rounded-full bg-surface text-accent">
+          <EyeIcon className="size-11" />
+        </div>
+        <p className="font-display text-4xl font-bold text-accent-ink">{APP_NAME}</p>
+        <p className="text-base text-accent-soft">{APP_TAGLINE}</p>
+        <div className="flex flex-wrap justify-center gap-2">
+          {["Tokens", "Attention", "Logit lens"].map((t) => (
+            <span key={t} className="rounded-full bg-surface px-3 py-1 text-xs font-bold text-accent">
+              {t}
+            </span>
+          ))}
+        </div>
+        <Link href="/onboard" className="block w-full rounded-card bg-surface py-4 font-bold text-accent">
+          Get started →
+        </Link>
+      </div>
+    </main>
   );
 }

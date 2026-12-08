@@ -1,4 +1,4 @@
-# Inside the Transformer — T12 tutoring app
+# Lensify — T12 tutoring app
 
 A small tutoring app for anyone learning transformers and neural nets to
 learn **interpretability: how a model thinks**, built for the Miro × Devin

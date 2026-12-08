@@ -33,7 +33,7 @@ function HeadGrid({ head }: { head: (typeof HEADS)[number] }) {
   return (
     <div>
       <p className="mb-2 text-sm font-medium text-ink">{head.label}</p>
-      <div className="inline-grid gap-px" style={{ gridTemplateColumns: `auto repeat(${TOKENS.length}, 3rem)` }}>
+      <div className="inline-grid gap-px" style={{ gridTemplateColumns: `auto repeat(${TOKENS.length}, minmax(0, 2.75rem))` }}>
         <span />
         {TOKENS.map((t) => (
           <span key={`h-${t}`} className="text-center font-mono text-xs text-ink-muted">
@@ -57,10 +57,10 @@ function Row({ token, row }: { token: string; row: number[] }) {
         <span
           key={j}
           title={`${token} → ${TOKENS[j]}: ${Math.round(w * 100)}%`}
-          className="flex h-12 items-center justify-center rounded-sm font-mono text-xs"
+          className="flex h-10 items-center justify-center rounded font-mono text-[10px]"
           style={{
-            backgroundColor: `rgba(255, 77, 109, ${0.06 + w * 0.85})`,
-            color: w > 0.45 ? "#ffffff" : "#9aa3cc",
+            backgroundColor: `rgba(91, 76, 245, ${0.08 + w * 0.92})`,
+            color: w > 0.45 ? "#ffffff" : "#4a4575",
           }}
         >
           {w >= 0.05 ? `${Math.round(w * 100)}` : ""}
@@ -72,12 +72,12 @@ function Row({ token, row }: { token: string; row: number[] }) {
 
 function AttentionMap() {
   return (
-    <div className="card rounded-card border border-line bg-surface p-5 sm:p-6">
-      <p className="mb-1 font-display font-semibold text-ink">The real attention map for &quot;The cat sat on&quot;</p>
+    <div className="card rounded-card bg-surface p-4">
+      <p className="mb-1 text-sm font-bold text-accent">The reveal: real attention map</p>
       <p className="mb-4 text-sm text-ink-muted">
-        What two heads in the tiny model actually do — compare it with what you guessed.
+        For &quot;The cat sat on&quot;. Darker means more attention — compare it with your guess.
       </p>
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-4">
         {HEADS.map((h) => (
           <HeadGrid key={h.id} head={h} />
         ))}
