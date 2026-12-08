@@ -1,0 +1,54 @@
+{
+  "questions": [
+    {
+      "type": "multiple_choice",
+      "key_idea_id": "k3",
+      "prompt": "Head L1H1 is a previous-token head. When the tiny model reads \"The cat sat on\", which token does the position at \"sat\" attend to most?",
+      "choices": { "A": "The", "B": "cat", "C": "sat", "D": "on" },
+      "answer": "B",
+      "explanation": "A previous-token head looks one token back, so \"sat\" attends mostly to \"cat\".",
+      "hint": "The name says where it looks — one step earlier."
+    },
+    {
+      "type": "multiple_choice",
+      "key_idea_id": "k4",
+      "prompt": "On the text \"The cat sat on the mat. The cat\", an induction head at the second \"cat\" predicts which token next?",
+      "choices": { "A": "sat", "B": "on", "C": "The", "D": "mat" },
+      "answer": "A",
+      "explanation": "An induction head asks 'what came after this token last time?' — after the first \"cat\" came \"sat\", so it predicts \"sat\".",
+      "hint": "Find the earlier copy of the same token, then look at what followed it."
+    },
+    {
+      "type": "multiple_choice",
+      "key_idea_id": "k2",
+      "prompt": "The residual stream is best described as…",
+      "choices": {
+        "A": "a running sum every layer reads from and writes back to",
+        "B": "the attention scores inside a single head",
+        "C": "the embedding of the first token only",
+        "D": "the final layer's logits"
+      },
+      "answer": "A",
+      "explanation": "Every attention head and MLP reads the stream and adds its output back in — it is the shared workspace, not a single component.",
+      "hint": "Think of it as the channel everything talks through, not a part inside one layer."
+    },
+    {
+      "type": "fill_in",
+      "key_idea_id": "k5",
+      "prompt": "The logit lens unembeds the residual stream after an intermediate layer, so you can read what the model would predict that ___.",
+      "choices": null,
+      "answer": "early",
+      "explanation": "Applying the unembedding mid-network shows the model's guess before the later layers finish their work — its prediction 'early'.",
+      "hint": "One word: sooner than the end of the network."
+    },
+    {
+      "type": "short_answer",
+      "key_idea_id": "k3",
+      "prompt": "A layer has several attention heads, not just one. In your own words, why does that help the model read \"The cat sat on\"? Name one thing two different heads could each track.",
+      "choices": null,
+      "answer": "Different heads can track different relationships at the same time — for example one head can look at the previous token while another looks at the subject 'cat'.",
+      "explanation": "Heads specialize: previous-token tracking, subject–verb links, or repeated-pattern matching can happen in parallel in the same layer.",
+      "hint": "Could one head handle both 'what came before' and 'what is the subject' at once?"
+    }
+  ]
+}

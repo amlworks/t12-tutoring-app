@@ -1,0 +1,26 @@
+{
+  "title": "Inside a tiny transformer: \"The cat sat on\"",
+  "summary": "Notes that walk a tiny two-layer transformer through the prompt 'The cat sat on'. They cover tokens becoming embeddings, the residual stream as a shared running sum, previous-token and induction attention heads, and the logit lens for reading what the model would predict mid-network.",
+  "key_ideas": [
+    {
+      "title": "Tokens become embeddings",
+      "explanation": "Each token of 'The cat sat on' is turned into a vector that the model works with."
+    },
+    {
+      "title": "The residual stream",
+      "explanation": "A running sum of vectors that every layer reads from and writes back to — the model's shared workspace."
+    },
+    {
+      "title": "Attention heads move information",
+      "explanation": "Each head picks which earlier positions to copy information from; a previous-token head looks one token back."
+    },
+    {
+      "title": "Induction heads",
+      "explanation": "A head that spots a repeated pattern and predicts 'what came after this token last time' — a simple in-context learning mechanism."
+    },
+    {
+      "title": "The logit lens",
+      "explanation": "Unembedding the residual stream mid-network shows what the model would predict if it stopped at that layer."
+    }
+  ]
+}

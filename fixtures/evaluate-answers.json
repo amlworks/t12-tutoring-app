@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "result": "right",
+      "feedback": "You described heads doing different jobs in parallel — that is exactly why a layer has more than one."
+    },
+    {
+      "result": "almost",
+      "feedback": "You have the right instinct — heads work in parallel. Now name a concrete job for each, like 'previous token' vs 'the subject'."
+    },
+    {
+      "result": "not_yet",
+      "feedback": "Look back at the notes on what a head does: each one chooses which earlier positions to read. Two heads can make two different choices at once."
+    }
+  ],
+  "summary": "Nice run through the tiny model — you can point at what a head does on 'The cat sat on', and the residual stream idea is settling in.",
+  "next_steps": [
+    "Sketch the attention pattern of a previous-token head for 'The cat sat on' by hand.",
+    "Read the induction heads section of ARENA chapter 1 and try the first exercise.",
+    "Try the logit lens on a real small model to watch the prediction sharpen by layer."
+  ]
+}
